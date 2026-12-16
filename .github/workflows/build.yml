@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - Dockerfile.nativeaot-builder
+      - Dockerfile.alpine
       - .github/workflows/build.yml
   schedule:
     # Weekly rebuild every Monday at 03:00 UTC to pick up OS security patches and .NET SDK updates
@@ -27,13 +28,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - base_image: ubuntu:22.04
+          - dockerfile: Dockerfile.nativeaot-builder
+            base_image: ubuntu:22.04
             tags: |
               ghcr.io/${{ github.repository }}:11.0-ubuntu22.04
               ghcr.io/${{ github.repository }}:11.0
-          - base_image: debian:12-slim
+          - dockerfile: Dockerfile.alpine
+            base_image: alpine:3.21
             tags: |
-              ghcr.io/${{ github.repository }}:11.0-debian12
+              ghcr.io/${{ github.repository }}:11.0-alpine
 
     steps:
       - name: Checkout repository
@@ -53,7 +56,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: Dockerfile.nativeaot-builder
+          file: ${{ matrix.dockerfile }}
           push: true
           pull: true
           no-cache: ${{ github.event_name == 'schedule' }}

@@ -1,6 +1,6 @@
 # dotnet-nativeaot-builder
 
-Minimal Docker builder images with .NET 11 SDK, `clang`, `zlib1g-dev`, and `git` built on older Linux distributions (Ubuntu 22.04 / Debian 12) for compiling portable Linux NativeAOT binaries.
+Minimal Docker builder images with .NET 11 SDK, `clang`, `zlib`, and `git` built on Ubuntu 22.04 (`glibc 2.35`) and Alpine 3.21 (`musl`) for compiling portable Linux NativeAOT binaries.
 
 ## Why?
 
@@ -10,10 +10,10 @@ Images are rebuilt weekly to include OS security updates and the latest `.NET 11
 
 ## Available Tags
 
-| Tag | Base Image | glibc | Target Compatibility |
+| Tag | Base Image | C Library | Target Compatibility |
 | --- | --- | --- | --- |
-| `11.0-ubuntu22.04`, `11.0` | `ubuntu:22.04` | `2.35` | Ubuntu 22.04+, Debian 12+, RHEL 9+ |
-| `11.0-debian12` | `debian:12-slim` | `2.36` | Debian 12+, Ubuntu 24.04+, RHEL 9+ |
+| `11.0-ubuntu22.04`, `11.0` | `ubuntu:22.04` | `glibc 2.35` | Ubuntu 22.04+, Debian 12+, RHEL 9+ (`linux-x64`) |
+| `11.0-alpine` | `alpine:3.21` | `musl` | Alpine / musl-based containers (`linux-musl-x64`) |
 
 Registry: `ghcr.io/codebasepulse/dotnet-nativeaot-builder`
 
