@@ -1,9 +1,7 @@
-# Generic NativeAOT Linux builder image.
-# Examples:
-#   podman build --build-arg BASE_IMAGE=debian:12-slim -t dotnet-nativeaot-builder:11.0-debian12 -f docker/Dockerfile.nativeaot-builder docker
-#   podman build --build-arg BASE_IMAGE=ubuntu:22.04   -t dotnet-nativeaot-builder:11.0-ubuntu22.04 -f docker/Dockerfile.nativeaot-builder docker
-ARG BASE_IMAGE=debian:12-slim
-FROM ${BASE_IMAGE}
+# Ubuntu 22.04 (glibc 2.35) NativeAOT Linux builder image.
+# Example:
+#   docker build -t dotnet-nativeaot-builder:11.0-ubuntu22.04 -f Dockerfile.ubuntu .
+FROM ubuntu:22.04
 
 ARG DOTNET_CHANNEL=11.0
 

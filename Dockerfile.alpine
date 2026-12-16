@@ -1,8 +1,7 @@
-# Alpine (musl) NativeAOT Linux builder image.
+# Alpine 3.21 (musl) NativeAOT Linux builder image.
 # Example:
 #   docker build -t dotnet-nativeaot-builder:11.0-alpine -f Dockerfile.alpine .
-ARG BASE_IMAGE=alpine:3.21
-FROM ${BASE_IMAGE}
+FROM alpine:3.21
 
 ARG DOTNET_CHANNEL=11.0
 
