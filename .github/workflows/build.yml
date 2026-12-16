@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - Dockerfile.ubuntu
-      - Dockerfile.alpine
       - .github/workflows/build.yml
   schedule:
     # Weekly rebuild every Monday at 03:00 UTC to pick up OS security patches and .NET SDK updates
@@ -32,9 +31,6 @@ jobs:
             tags: |
               ghcr.io/${{ github.repository }}:11.0-ubuntu22.04
               ghcr.io/${{ github.repository }}:11.0
-          - dockerfile: Dockerfile.alpine
-            tags: |
-              ghcr.io/${{ github.repository }}:11.0-alpine
 
     steps:
       - name: Checkout repository
