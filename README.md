@@ -4,15 +4,15 @@ Minimal Docker builder image with .NET 11 SDK, `clang`, `zlib1g-dev`, and `git` 
 
 ## Why?
 
-On Linux, .NET NativeAOT binaries dynamically link against the host `glibc`. A binary compiled on a newer distribution (e.g. Ubuntu 24.04 / 26.04) will fail to run on older systems (`GLIBC_2.xx not found`). Since Microsoft does not publish `.NET 11` SDK images for older LTS bases like Ubuntu 22.04 or Debian 12, these images provide a reproducible build environment targeting older `glibc` versions.
+On Linux, .NET NativeAOT binaries dynamically link against the host `glibc`. A binary compiled on a newer distribution (e.g. Ubuntu 24.04 / 26.04) will fail to run on older systems (`GLIBC_2.xx not found`). Since Microsoft does not publish `.NET 11` SDK images for older LTS bases like Ubuntu 22.04, this image provides a reproducible build environment targeting `glibc 2.35`.
 
-Images are rebuilt weekly to include OS security updates and the latest `.NET 11.0.x` SDK patch releases.
+The image is rebuilt weekly to include OS security updates and the latest `.NET 11.0.x` SDK patch releases.
 
 ## Available Tags
 
 | Tag | Base Image | C Library | Target Compatibility |
 | --- | --- | --- | --- |
-| `11.0-ubuntu22.04`, `11.0` | `ubuntu:22.04` | `glibc 2.35` | Ubuntu 22.04+, Debian 12+, RHEL 9+ (`linux-x64`) |
+| `11.0-ubuntu22.04`, `11.0` | `ubuntu:22.04` | `glibc 2.35` | Ubuntu 22.04+, Debian 12+, RHEL 10+ (`linux-x64`) |
 
 Registry: `ghcr.io/codebasepulse/dotnet-nativeaot-builder`
 
