@@ -1,0 +1,24 @@
+# Generic NativeAOT Linux builder image.
+# Examples:
+#   podman build --build-arg BASE_IMAGE=debian:12-slim -t dotnet-nativeaot-builder:11.0-debian12 -f docker/Dockerfile.nativeaot-builder docker
+#   podman build --build-arg BASE_IMAGE=ubuntu:22.04   -t dotnet-nativeaot-builder:11.0-ubuntu22.04 -f docker/Dockerfile.nativeaot-builder docker
+ARG BASE_IMAGE=debian:12-slim
+FROM ${BASE_IMAGE}
+
+ARG DOTNET_CHANNEL=11.0
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+    DOTNET_NOLOGO=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    clang \
+    zlib1g-dev \
+    git \
+    && rm -rf /var/lib/apt/lists/* \
+    && git config --global --add safe.directory '*'
+
+RUN curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel "${DOTNET_CHANNEL}" --install-dir /usr/share/dotnet \
+    && ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
